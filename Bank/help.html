@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #9a9aa6;
+}
+
+/* Top Bar */
+.topbar {
+  height: 70px;
+  background: #8f90a6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#444;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:8px;
+}
+
+.menu a:hover{
+    background:#f1f2f6;
+}
+
+.active{
+    background:linear-gradient(to right,#2f3547,#59607a);
+    color:white !important;
+}
+.avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #8f90a6;
+  height: calc(100vh - 70px);
+  padding: 30px 20px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile img {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.profile h3 {
+  font-weight: 600;
+  font-size: 16px;
+}
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #555;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+a{
+    text-decoration: none;
+}
+
+
+/* Main Content */
+
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.page-header {
+  background: #9a9aa6;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border:1px solid #ddd;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #3f4f70;
+}
+
+/* Section Title */
+.section-title {
+  margin: 30px 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* FAQ Cards */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.faq-card {
+  background: #4c5c80;
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.faq-card:hover {
+  background: #3f4f70;
+  transform: translateY(-3px);
+}
+
+/* Contact Box */
+.contact-box {
+  background: #9a9aa6;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.icon {
+  background: #2d3748;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+/* Chat Button */
+.chat-btn {
+  margin-top: 10px;
+  padding: 12px 25px;
+  border: none;
+  background: #4c5c80;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.chat-btn:hover {
+  background: #3f4f70;
+}
+
+/* FOOTER */
+.footer{
+    background:#dcdde1;
+    padding:40px 10%;
+    text-align:center;
+    color:#2f3542;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#2f3542;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#4f5d82;
+}
+
+.footer p{
+    font-size:15px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+     <!-- HEADER -->
+  <header class="topbar">
+    <div class="logo">
+      <i class="fa-solid fa-building-columns"></i>SecureBank
+    </div>
+
+    <div class="top-actions">
+      <i class="fa-solid fa-bell"></i>
+      <img src="navimage.png" class="avatar" />
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile">
+        <img src="profile.png" />
+        <h3>Emily Carter</h3>
+      </div>
+
+      <ul class="menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="account.html"><i class="fa-solid fa-wallet"></i> Accounts</a></li>
+            <li><a href="payments.html"><i class="fa-solid fa-dollar-sign"></i> Payments</a></li>
+            <li><a href="transfer history.html" ><i class="fa-solid fa-right-left"></i> Transfers</a></li>
+            <li><a href="statements.html"><i class="fa-solid fa-file"></i> Statements</a></li>
+            <li><a href="cards.html"><i class="fa-solid fa-credit-card"></i> Cards</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+                <a href="help.html" class="active"><i class="far fa-question-circle"></i> Help and Support</a>
+                <a href="#"><i class="fas fa-cog"></i> Profile & Settings</a>
+            </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1>Help & Support</h1>
+      </div>
+    <!-- FAQ SECTION -->
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq-grid">
+      <div class="faq-card">How do I reset my password?</div>
+      <div class="faq-card">How can I transfer money to another account?</div>
+      <div class="faq-card">What are the fees for international transfers?</div>
+      <div class="faq-card">How do I update my personal information?</div>
+      <div class="faq-card">What should I do if I suspect fraud?</div>
+      <div class="faq-card">How do I close my account?</div>
+    </div>
+
+    <!-- CONTACT SUPPORT -->
+    <h2 class="section-title">Contact Support</h2>
+
+    <div class="contact-box">
+      <div class="contact-item">
+       <i class="fa-solid fa-phone"></i>
+        <span>Call us</span>
+      </div>
+
+      <div class="contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Email us</span>
+      </div>
+
+      <div class="contact-item">
+       <i class="fa-solid fa-ticket"></i>
+        <span>Raise a Ticket</span>
+      </div>
+    </div>
+
+    <!-- CHAT SUPPORT -->
+    <h2 class="section-title">Chat Support</h2>
+
+    <button class="chat-btn">Start Chat</button>
+
+  </main>
+</div>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Features</a>
+        <a href="#">Contact</a>
+        <a href="#">Disclaimer: This is a mock UI</a>
+    </div>
+
+    <p>© 2026 Online Banking Mock. All rights reserved.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transfer history</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #9a9aa6;
+}
+
+/* Top Bar */
+.topbar {
+  height: 70px;
+  background: #8f90a6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#444;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:8px;
+}
+
+.menu a:hover{
+    background:#f1f2f6;
+}
+
+.active{
+    background:linear-gradient(to right,#2f3547,#59607a);
+    color:white !important;
+}
+.avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #8f90a6;
+  height: calc(100vh - 70px);
+  padding: 30px 20px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile img {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.profile h3 {
+  font-weight: 600;
+  font-size: 16px;
+}
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #555;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+a{
+    text-decoration: none;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.page-header {
+  background: #9a9aa6;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border:1px solid #ddd;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Filters */
+.filters {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+}
+
+.filters select {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #2d3748;
+  color: white;
+  cursor: pointer;
+}
+
+/* Table */
+.table-container {
+  background:#9a9aa6;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #4c5c80;
+  color: white;
+}
+
+th, td {
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 14px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+.credit {
+  color: #2f855a;
+  font-weight: 600;
+}
+
+.debit {
+  color: #e53e3e;
+  font-weight: 600;
+}
+
+/* FOOTER */
+.footer{
+    background:#dcdde1;
+    padding:40px 10%;
+    text-align:center;
+    color:#2f3542;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#2f3542;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#4f5d82;
+}
+
+.footer p{
+    font-size:15px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+    <!-- HEADER -->
+  <header class="topbar">
+    <div class="logo">
+      <i class="fa-solid fa-building-columns"></i>SecureBank
+    </div>
+
+    <div class="top-actions">
+      <i class="fa-solid fa-bell"></i>
+      <img src="navimage.png" class="avatar" />
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile">
+        <img src="profile.png" />
+        <h3>Emily Carter</h3>
+      </div>
+
+      <ul class="menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="account.html"><i class="fa-solid fa-wallet"></i> Accounts</a></li>
+            <li><a href="payments.html"><i class="fa-solid fa-dollar-sign"></i> Payments</a></li>
+            <li><a href="transfer history.html" class="active"><i class="fa-solid fa-right-left"></i> Transfers</a></li>
+            <li><a href="statements.html"><i class="fa-solid fa-file"></i> Statements</a></li>
+            <li><a href="cards.html"><i class="fa-solid fa-credit-card"></i> Cards</a></li>
+        </ul><br><br><br>
+        <div class="sidebar-bottom">
+                <a href="help.html"><i class="far fa-question-circle"></i> Help and Support</a>
+                <a href="#"><i class="fas fa-cog"></i> Profile & Settings</a>
+            </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1>Transaction History</h1>
+      </div>
+
+      <div class="filters">
+        <select>
+          <option>Date range</option>
+          <option>Last 7 Days</option>
+          <option>Last 30 Days</option>
+          <option>This Month</option>
+        </select>
+
+        <select>
+          <option>Credit / Debit</option>
+          <option>Credit</option>
+          <option>Debit</option>
+        </select>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Sent To</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>2024-01-15</td>
+              <td>Grocery Store Purchase</td>
+              <td>UID-10000256458695</td>
+              <td class="debit">-$75.50</td>
+            </tr>
+
+            <tr>
+              <td>2024-01-14</td>
+              <td>Salary Deposit</td>
+              <td>UID-10000856985698</td>
+              <td class="credit">+$3,500.00</td>
+            </tr>
+
+            <tr>
+              <td>2024-01-12</td>
+              <td>Online Shopping</td>
+              <td>UID-10000123654789</td>
+              <td class="debit">-$120.00</td>
+            </tr>
+
+            <tr>
+              <td>2024-01-10</td>
+              <td>Restaurant Bill</td>
+              <td>UID-101023569856712</td>
+              <td class="debit">-$60.75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div><br>
+
+  <!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Features</a>
+        <a href="#">Contact</a>
+        <a href="#">Disclaimer: This is a mock UI</a>
+    </div>
+
+    <p>© 2026 Online Banking Mock. All rights reserved.</p>
+</footer>
+</body>
+</html>

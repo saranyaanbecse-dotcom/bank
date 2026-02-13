@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>send money</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+    background-color: #8c8ea6; /* Background color from screenshot */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.send-money-container {
+    width: 600px;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 60px;
+    color: #2c2e43;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4a4d6d; /* Dark input color */
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    color: #b0b3c6;
+}
+
+</style>
+</head>
+<body>
+    <div class="send-money-container">
+    <div class="header">
+        <span class="bank-icon">🏛️</span>
+        <span class="bank-name">SecureBank</span>
+    </div>
+    
+    <h2>Send Money</h2>
+
+    <form id="moneyForm">
+        <div class="form-group">
+            <label for="fromAccount">From account</label>
+            <input type="text" id="fromAccount" name="fromAccount">
+        </div>
+
+        <div class="form-group">
+            <label for="accountNumber">Account Number</label>
+            <input type="text" id="accountNumber" name="accountNumber" placeholder="Enter account number">
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount">
+        </div>
+
+        <div class="form-group">
+            <label for="remarks">Remarks</label>
+            <input type="text" id="remarks" name="remarks" placeholder="Optional">
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>money transfer</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    body {
+    background-color: #7a8296; /* Matching the image's background color */
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.navbar {
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2f3b52
+}
+a{
+    text-decoration: none;
+}
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #4a5568; /* Darker input background */
+    color: white;
+    font-size: 1rem;
+}
+
+input::placeholder {
+    color: #a0aec0;
+}
+
+.send-btn {
+    width: 30%;
+    padding: 15px;
+    background-color: #2d3748;
+    color: white;
+    border: 1px solid #ffffff33;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-left: 500px;
+}
+
+.send-btn:hover {
+    background-color: #1a202c;
+}
+
+</style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="logo"><i class="fa fa-bank"></i> SecureBank</div>
+    </nav>
+
+    <div class="container">
+        <h1>Send Money</h1>
+        
+        <form id="transferForm">
+            <div class="input-group">
+                <label>From account</label>
+                <select required>
+                    <option value="" disabled selected>Select account</option>
+                    <option value="savings">Savings Account (...8505)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Account Number</label>
+                <input type="text" placeholder="232323 00001 8505" required>
+            </div>
+
+            <div class="input-group">
+                <label>Amount</label>
+                <input type="number" placeholder="Enter amount" required>
+            </div>
+
+            <div class="input-group">
+                <label>Remarks</label>
+                <input type="text" placeholder="Optional">
+            </div>
+
+            <a href="success.html"><button type="button" class="send-btn">Transfer</button></a>
+        </form>
+    </div>
+</body>
+</html>

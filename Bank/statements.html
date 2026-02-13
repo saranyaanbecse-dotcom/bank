@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statements</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #9a9aa6;
+}
+
+/* Top Bar */
+.topbar {
+  height: 70px;
+  background: #8f90a6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#444;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border-radius:8px;
+}
+
+.menu a:hover{
+    background:#f1f2f6;
+}
+
+.active{
+    background:linear-gradient(to right,#2f3547,#59607a);
+    color:white !important;
+}
+.avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #8f90a6;
+  height: calc(100vh - 70px);
+  padding: 30px 20px;
+  border-right: 1px solid #e0e0e0;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile img {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.profile h3 {
+  font-weight: 600;
+  font-size: 16px;
+}
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #555;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+a{
+    text-decoration: none;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.page-header {
+  background: #9a9aa6;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border:1px solid #ddd;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.content {
+    flex: 1;
+    padding: 40px;
+}
+
+.account-summary {
+    background: #9a9aa6;
+    padding: 20px;
+    border-radius: 8px;
+    border:none;
+    margin-top: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.date {
+    margin-top: 15px;
+    color: #666;
+}
+.dashboard-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Button & Filter Styling */
+.filter-group, .type-filter-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn, .btn-type {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5a657e;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn.active, .btn-type.active {
+    background-color: #9da6b9;
+    color: #2c3e50;
+}
+
+/* Search Bar */
+.search-container input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #5a657e;
+    color: white;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+}
+
+.search-container input::placeholder {
+    color: #d1d1d1;
+}
+
+/* Table Styling */
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.transaction-table th {
+    background-color: #9a9aa6;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.transaction-table td {
+    background-color: #9da6b9;
+    padding: 15px;
+}
+
+.transaction-table tr td:first-child { border-radius: 8px 0 0 8px; }
+.transaction-table tr td:last-child { border-radius: 0 8px 8px 0; }
+
+.status-badge {
+    background-color: #5a657e;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+/* Button Styling */
+.btn-dark {
+    background-color: #4a5471;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-dark:hover {
+    background-color: #3b435a;
+}
+
+.button-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.email-btn {
+    margin-bottom: 60px;
+}
+
+/* Empty State Area */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.illustration-box {
+    width: 250px;
+    height: 160px;
+    background-color: #d8c3ae; /* Muted tan background */
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.document-icon {
+    width: 60px;
+    height: 80px;
+    background-color: #fefefe;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Folds the top-right corner of the icon */
+.document-icon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    background-color: #e0e0e0;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+p {
+    max-width: 400px;
+    color: #4a4d63;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.refresh-btn {
+    padding: 10px 40px;
+}
+/* FOOTER */
+.footer{
+    background:#dcdde1;
+    padding:40px 10%;
+    text-align:center;
+    color:#2f3542;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#2f3542;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#4f5d82;
+}
+
+.footer p{
+    font-size:15px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+    <!-- HEADER -->
+  <header class="topbar">
+    <div class="logo">
+      <i class="fa-solid fa-building-columns"></i>SecureBank
+    </div>
+
+    <div class="top-actions">
+      <a href="help.html"><i class="fa-solid fa-bell"></i></a>
+      <img src="navimage.png" class="avatar" />
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="profile">
+        <img src="profile.png" />
+        <h3>Emily Carter</h3>
+      </div>
+
+      <ul class="menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+            <li><a href="account.html"><i class="fa-solid fa-wallet"></i> Accounts</a></li>
+            <li><a href="payments.html"><i class="fa-solid fa-dollar-sign"></i> Payments</a></li>
+            <li><a href="transfer history.html" ><i class="fa-solid fa-right-left"></i> Transfers</a></li>
+            <li><a href="statements.html" class="active"><i class="fa-solid fa-file"></i> Statements</a></li>
+            <li><a href="cards.html"><i class="fa-solid fa-credit-card"></i> Cards</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+                <a href="help.html"><i class="far fa-question-circle"></i> Help and Support</a>
+                <a href="#"><i class="fas fa-cog"></i> Profile & Settings</a>
+            </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <h1>Account Statement</h1>
+      </div>
+      <section class="account-summary">
+                <h2>Account Summary</h2>
+                <div class="summary-details">
+                    <div class="detail-row">
+                        <span>Sophia Carter</span>
+                        <span>1234567890</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Checking Account</span>
+                        <span>$5,432.10</span>
+                    </div>
+                    <div class="date">July 26, 2024</div>
+                </div>
+            </section>
+
+            <section class="controls">
+                <h3>Filter & Controls</h3>
+                <!-- Filter elements would go here -->
+            </section>
+            <div class="dashboard-container">
+        <!-- Date Filters -->
+        <div class="filter-group">
+            <button class="btn">Last 7 Days</button>
+            <button class="btn active">Last 30 Days</button>
+            <button class="btn">Custom Date</button>
+        </div>
+
+        <!-- Transaction Type Filters -->
+        <div class="type-filter-group">
+            <button class="btn-type active">All</button>
+            <button class="btn-type">Credit</button>
+            <button class="btn-type">Debit</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" placeholder="Search transactions">
+        </div>
+
+        <!-- Table Title -->
+        <h2>Transaction Statement</h2>
+
+        <!-- Transactions Table -->
+        <table class="transaction-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Reference Number</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Grocery Shopping</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Salary Deposit</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Online Purchase</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>ATM Withdrawal</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Pending Transfer</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="status-badge">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+        
+        <div class="main-container">
+        <!-- Export Section -->
+        <section class="export-header">
+            <h2>Download & Export</h2>
+            <div class="button-row">
+                <button class="btn-dark">Download as PDF</button>
+                <button class="btn-dark">Download as Excel</button>
+            </div>
+            <button class="btn-dark email-btn">Email Statement</button>
+        </section>
+
+        <!-- Empty State Section -->
+        <section class="empty-state">
+            <div class="illustration-box">
+                <img src="statement.jpg">
+                
+            </div>
+            <h3>No Transactions Found</h3>
+            <p>There are no transactions matching your search criteria. Please adjust your filters or try again later.</p>
+            <button class="btn-dark refresh-btn">Refresh</button>
+        </section>
+    </div>
+    
+    </main>
+    
+</body>
+</html>
